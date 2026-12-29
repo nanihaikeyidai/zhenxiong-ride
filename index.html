@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#162524"><title>镇雄骑行 · 一中到四中</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css"></head>
+<body data-mode="loading">
+<div id="stage"></div><div id="shade"></div>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="bike" viewBox="0 0 32 32"><circle cx="7" cy="22" r="5.3"/><circle cx="25" cy="22" r="5.3"/><path d="m7 22 6-9 4 9H7m10 0 5-11m3 11L21 8h-4m-4 5 9-2m-9 2-2-4M8 9h6"/></symbol>
+<symbol id="soundIcon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="clockIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22Q4 13 4 9a8 8 0 0 1 16 0q0 4-8 13"/><circle cx="12" cy="9" r="2.7"/></symbol>
+</defs></svg>
+<div id="loading"><div class="identity"><i><svg><use href="#bike"/></svg></i>镇雄骑行</div><div class="line"></div><small id="phase">加载一中到四中</small></div><p id="fatal" hidden></p>
+<header>
+<div class="identity"><i><svg><use href="#bike"/></svg></i><span>镇雄骑行<small>ZHENXIONG &nbsp; / &nbsp; RIDE</small></span></div>
+<div id="time" class="glass"><span id="now">--:--</span><button data-time="0" aria-pressed="true">自动</button><button data-time="1">日间</button><button data-time="2">夜间</button></div>
+<nav class="glass">
+<button data-key="KeyC" aria-label="切换视角" title="切换视角 C"><svg><use href="#camera"/></svg></button>
+<button data-key="KeyM" id="sound" aria-label="声音" title="声音 M"><svg><use href="#soundIcon"/></svg></button>
+<button data-key="KeyF" aria-label="全屏" title="全屏 F"><svg><use href="#screen"/></svg></button>
+<button data-key="KeyH" aria-label="按键帮助" title="按键帮助 H">?</button>
+</nav>
+</header>
+<main id="intro">
+<div class="kicker"><i></i>云南昭通　/　镇雄县</div>
+<h1>一中<span>↗</span><br>四中</h1>
+<div id="details"><strong id="dist"></strong> <em>KM</em><u></u><span id="via"></span></div>
+<div class="lines" aria-label="选择一中起点"><a data-line="high">高中部出发</a><a data-line="junior">初中部出发</a></div>
+<button class="go" data-key="Enter">开始骑行 <b>→</b></button>
+<div class="sub">按 W 踩踏　·　按 E 巡航　·　拖动环视</div>
+</main>
+<div id="route" role="button" tabindex="0" aria-label="路线地图" aria-expanded="false" title="路线地图 G"><div class="eyebrow"><svg><use href="#pin"/></svg><strong id="next">路线图</strong><small id="remain"></small></div>
+<canvas id="chart"></canvas><canvas id="profile"></canvas><div class="ends"><span>一中</span><span>四中</span></div></div>
+<div id="dial"><div id="status">准备出发</div><div id="big"><strong id="speed">0</strong><span>KM/H</span></div>
+<div id="stats"><b id="odo">0.00</b> km <u></u><svg><use href="#clockIcon"/></svg><b id="timer">00:00</b></div></div>
+<div id="guide"><span><kbd>W</kbd> 踩踏</span><span><kbd>A</kbd><kbd>D</kbd> 转向</span><span><kbd>S</kbd> 刹车</span><span><kbd>Shift</kbd> 压弯</span><span><kbd>空格</kbd> 跳跃</span><span><kbd>X</kbd> 360°</span><span><kbd>B</kbd> 车铃</span></div>
+<div id="toast" aria-live="polite"></div>
+<div id="touch"><div><button data-key="KeyA">◀</button><button data-key="KeyD">▶</button><button data-key="ShiftLeft">压弯</button><button data-key="KeyE">巡航</button></div><div><button data-key="KeyX">360°</button><button data-key="Space">跳跃</button><button data-key="KeyS">刹车</button><button data-key="KeyW">踩踏</button></div></div>
+<a id="credits" href="./credits.html" target="_blank" rel="noopener">© OpenStreetMap 贡献者 · 路网与高程来源 · 校门及街景示意 ↗</a>
+<div class="modal" id="panel" hidden><section><div class="kicker">ZHENXIONG　 /　RIDE</div><h2 id="panelTitle"></h2><div id="summary"></div>
+<div id="keys"><button data-key="KeyW"><kbd>W</kbd> 踩踏加速</button><button data-key="KeyS"><kbd>S</kbd> 刹车</button><button data-key="KeyA"><kbd>A D</kbd> 左右转向</button><button data-key="ShiftLeft"><kbd>Shift</kbd> 俯身压弯</button><button data-key="Space"><kbd>空格</kbd> 跳跃</button><button data-key="KeyX"><kbd>X</kbd> 跳转 360°</button><button data-key="KeyE"><kbd>E</kbd> 自动巡航</button><button data-key="KeyB"><kbd>B</kbd> 车铃</button><button data-key="KeyC"><kbd>C</kbd> 视角切换</button><button data-key="KeyU"><kbd>U</kbd> 调头</button><button data-key="KeyR"><kbd>R</kbd> 返回起点</button><button data-key="KeyP"><kbd>P</kbd> 暂停 / 继续</button></div>
+<p id="note">拖动鼠标环视，滚轮缩放。G 展开地图，T 切换时间，I 隐藏仪表。<br>沿公开路网骑行，校门、坡度与街景为游戏模拟。</p>
+<div class="lines" aria-label="选择一中起点"><a data-line="high">高中部出发</a><a data-line="junior">初中部出发</a></div><button class="go" id="resume">继续骑行</button></section></div>
+<script type="module" src="./game.js"></script></body></html>

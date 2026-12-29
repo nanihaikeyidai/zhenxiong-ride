@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>镇雄骑行 · 地图与制作说明</title><style>
+body{margin:8vh auto;padding:0 24px;max-width:750px;background:#0e2222;color:#e7eae4;font:16px/1.85 system-ui,sans-serif}h1,h2,a{color:#ffd273}h2{margin:2em 0 .4em;font-size:20px}a{overflow-wrap:anywhere}small{color:#a5babb}h1{margin-bottom:0}
+</style><h1>镇雄骑行</h1><small>云南省昭通市镇雄县　 /　一中至四中</small>
+<h2>两条选线</h2>
+<p>高中部北侧出发，经凤山路、南广路，进入文卫路。初中部从五一路出发，在文卫路转弯。两线均以前往镇雄四中文卫路 119 号校区为目标。每个游戏单位约一米，显示里程沿平滑后的骑行线计算，包含骑行道偏移。起点与终点分别设在校区附近道路两侧，校门位置为估计。游戏不提供现实导航。</p>
+<h2>地理数据与开放许可</h2>
+<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 贡献者</a>，通过 <a href="https://download.geofabrik.de/asia/china/yunnan.html">Geofabrik 云南省数据</a>提取。学校参考 <a href="https://www.openstreetmap.org/way/1443428029">一中高中部范围</a>、<a href="https://www.openstreetmap.org/way/1143921095">一中初中部范围</a>、<a href="https://www.gx211.cn/school/schoolcontent7989.shtml">四中地址</a>和<a href="https://www.thepaper.cn/newsDetail_forward_7827883">校园报道</a>。资料仅作核对，没有嵌入实景照片或地图瓦片。</p>
+<p>可<a download="zhenxiong.json" href="./map/zhenxiong.json">下载游戏使用的地理数据库</a>，其中 OSM 衍生数据遵循 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>。routes 中 ways 记录原路段编号，track 是本地等距方位投影坐标（东、北、相对海拔，单位米）。origin 是经纬度原点与基准高程。roads 和 blocks 为裁剪后的路网及建筑简化数据，extra 是虚拟楼群。</p>
+<p>高程使用 <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>，Skadi N27E104，约 30 米网格。原始来源包括 USGS、NOAA 等，详见 <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">数据归属说明</a>。道路缓坡化，周边地表做了适配处理。坡度和高度只用于游戏。</p>
+<h2>程序化场景</h2>
+<p>车道宽度、路面、建筑外观、店名、校门、植被、人物及车辆由代码绘制或生成，不代表实测街景。沿用骑行项目的 OpenAI Sound 音效与 Web Audio 混音。自动光照取北京时间和镇雄县城经纬度计算太阳角度，天气为模拟效果。</p>
+<p>渲染引擎 <a href="./vendor/LICENSE-three.txt">Three.js · MIT 许可</a>。其余内容随单文件本地加载，点击本页外部来源链接时需要联网。</p></html>
